@@ -25,6 +25,8 @@ The guidebook stays trustworthy only if someone looks at it on a schedule. A Git
 - [ ] **Badges.** Check every badge in `data/badges.js` against the official list (scouting.org/skills/merit-badges/all). Requirements change often; the page links rather than copies them. Update `SITE.reviewed.badges`. Ask the council's advancement chair to look at any change to the core set.
 - [ ] **Arenas.** Have the Innovation Space posters changed? Update `ARENAS` in `data/badges.js`. Has the Invention & Enterprise Arena opened? Remove `proposed: true`.
 - [ ] **Calendar.** Confirm the season's dates with the council: Jamboree (odd-numbered Octobers), summer camp and the Startup program, Merit Badge University, competition rounds, Awards Day. Update `SITE.reviewed.calendar`.
+- [ ] **Schedule.** Does `data/schedule.js` match the council's calendar? Has it been confirmed? Update the "Before you pick classes" notes in `index.html` if a class moves.
+- [ ] **Badge kits.** Check each kit due to be taught this semester against the current requirements and the newest pamphlet, then run `node scripts/build-slides.mjs`.
 - [ ] **Ladder.** Any change the council and CEI agreed to the rungs? Edit `data/ladder.js`. Never reuse a requirement `id` for different text (Scouts' saved progress keys on it).
 - [ ] **People and programs.** Any new program, trailer route, or mentor channel? Update `data/resources.js` and `data/contacts.js`. Update `SITE.reviewed.resources`.
 - [ ] **Beyond.** Skim the national programs in `data/beyond.js` for programs that ended or changed ages. Update `SITE.reviewed.beyond`.

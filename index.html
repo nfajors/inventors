@@ -11,7 +11,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The Young Inventor's Guidebook · Invention Scouts</title>
-<meta name="description" content="How Scouts aged 12 to 18 go from noticing a problem to building, testing, and launching an invention. Stages, an inventor's notebook, the merit badge map, patrol challenges, mentors, and safety rules, from Invention Scouts and the Trulaske Center for Entrepreneurship & Innovation." />
+<meta name="description" content="The battle book for Invention Rangers, merit badge counselors, and Trulaske students: pamphlet details, session plans, and slides for 18 merit badges, the 2027 class schedule, and a pathway tracker to Eagle. Plus stages, a notebook, and challenges for Scouts aged 12 to 18." />
 <meta name="robots" content="index, follow" />
 <meta name="author" content="Center for Entrepreneurship & Innovation, Trulaske College of Business, University of Missouri, with Invention Scouts, Great Rivers Council" />
 <!-- Permanent address. Keep these in step with SITE.url in data/site.js (scripts/check-site.mjs verifies they match). -->
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="The Young Inventor's Guidebook" />
 <meta property="og:title" content="The Young Inventor's Guidebook · Invention Scouts" />
-<meta property="og:description" content="You don't need a lab, a business, or a big idea to start inventing. How Scouts go from noticing a problem to building, testing, and launching a fix." />
+<meta property="og:description" content="Session plans, slides, and pamphlet details for 18 merit badges, the 2027 schedule, and a pathway tracker to Eagle." />
 <meta property="og:url" content="https://nfajors.github.io/inventors/" />
 <meta property="og:image" content="https://nfajors.github.io/inventors/assets/img/og-card.png" />
 <meta property="og:image:width" content="1200" />
@@ -35,9 +35,9 @@
   "@type": "WebSite",
   "name": "The Young Inventor's Guidebook",
   "url": "https://nfajors.github.io/inventors/",
-  "description": "A guidebook for Scouts aged 12 to 18 who want to invent: four stages, an inventor's notebook, the merit badge map, patrol challenges, mentors, and safety rules.",
+  "description": "The battle book for Invention Rangers, merit badge counselors, and Trulaske students: pamphlet details, session plans, and slides for 18 merit badges, the 2027 class schedule, and a pathway tracker to Eagle. Plus stages, a notebook, and challenges for Scouts aged 12 to 18.",
   "inLanguage": "en-US",
-  "audience": { "@type": "PeopleAudience", "suggestedMinAge": 12, "suggestedMaxAge": 18 },
+  "audience": { "@type": "Audience", "audienceType": "Invention Rangers, merit badge counselors, Trulaske student mentors, and Scouts aged 12 to 18" },
   "publisher": {
     "@type": "Organization",
     "name": "Center for Entrepreneurship & Innovation, Robert J. Trulaske, Sr. College of Business",
@@ -64,7 +64,7 @@
       YOUNG INVENTORS<span class="dot"> · </span>GUIDEBOOK
     </button>
     <div class="nav-links" id="navLinks"></div>
-    <button class="nav-cta" onclick="openAssessment()">⌖ Where am I?</button>
+    <button class="nav-cta" onclick="scrollToSection('teach')">Badge kits</button>
     <button class="nav-toggle" id="navToggle" onclick="toggleMobileMenu()" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
@@ -73,7 +73,7 @@
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <div id="mobileMenuLinks" style="display: contents"></div>
-    <button class="mobile-menu-cta" onclick="mobileFindStage()">⌖ Where am I?</button>
+    <button class="mobile-menu-cta" onclick="mobileNav('teach')">Badge kits</button>
   </div>
 </nav>
 
@@ -91,7 +91,237 @@
           <span class="label">Invention Scouts × Trulaske CEI</span>
         </div>
         <h1>The Young Inventor's<br /><span class="italic">Guidebook</span></h1>
-        <p class="hero-sub">You don't need a lab, a business, or a big idea to start inventing. You need a problem that bugs you and a notebook. This guidebook shows Scouts aged 12 to 18 how to find a problem worth solving, build a fix, prove it works for other people, and launch it, with the badges, tools, and mentors that help at every step.</p>
+        <p class="hero-sub">The battle book for Invention Rangers, merit badge counselors, and Trulaske students. Pamphlet details, a session plan, and slides for every badge in the 2027 program, plus a tracker for each Scout's pathway to Eagle.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToSection('teach')">Prepare a badge class <span class="arrow">→</span></button>
+          <button class="btn-secondary" onclick="scrollToSection('pathway')">Plan a pathway to Eagle</button>
+        </div>
+        <p class="hero-more"><button onclick="scrollToSection('scouts')">I'm a Scout with an idea ↓</button></p>
+      </div>
+
+      <!-- The two aims every class shares, from the 2027 Operating Plan -->
+      <div class="hero-aims" aria-label="What every class does">
+        <h2>Every class does two things</h2>
+        <p><b>Builds citizenship</b> Scouts practice working as a team, speaking up, and serving other people.</p>
+        <p><b>Sparks interest</b> Every Scout leaves curious about something they hadn't tried.</p>
+        <h2>And keeps it simple</h2>
+        <ul>
+          <li>An invention is an idea that solves a problem.</li>
+          <li>Work in small teams. No robotics required.</li>
+          <li>Teach to the badge requirements.</li>
+          <li>Everything is in person, on Saturdays.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Founder quote and counts -->
+    <div class="quote-section">
+      <div class="quote-grid">
+        <div class="quote-card">
+          <div class="openquote" aria-hidden="true">“</div>
+          <p>We know that inventors are rare. But we need programs to find and grow them from an early age. You can think of Invention Scouts as a type of little league for inventors.</p>
+          <div class="quote-attr">
+            <div class="line"></div>
+            <div>
+              <div class="name">Dr. Jeanne Cairns Sinquefield</div>
+              <div class="role">Founder, Invention Scouts · <cite>Technology and Innovation</cite>, 2026</div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><div class="num" id="kitCount">18</div><div class="lbl">Badge kits with slides</div></div>
+          <div class="stat"><div class="num" id="sessionDayCount">10</div><div class="lbl">Saturdays proposed for 2027</div></div>
+          <div class="stat"><div class="num" id="trulaskeClassCount">20</div><div class="lbl">Classes taught by Trulaske</div></div>
+          <div class="stat"><div class="num">5</div><div class="lbl">Steps on the pathway to Eagle</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S NEW -->
+<div class="whatsnew" id="whatsnew">
+  <div class="whatsnew-inner">
+    <div class="whatsnew-head"><span class="dot"></span>What's new</div>
+    <ul class="whatsnew-list" id="whatsnewList"></ul>
+  </div>
+</div>
+
+<!-- SCHEDULE — rendered from SCHEDULE (data/schedule.js) -->
+<section class="section lg" id="schedule">
+  <div class="section-inner">
+    <div style="margin-bottom: 32px; max-width: 48rem;">
+      <h2>The 2027 <span class="italic">Saturdays</span></h2>
+      <p class="lede">Invention Scouts teaches the Eagle-required badges. Trulaske teaches the business and technology badges on the same days, so a Scout can often do one of each. Choose a badge to open its kit.</p>
+      <button class="section-print-btn" onclick="printSection('schedule')">⎙ Print the schedule</button>
+    </div>
+    <p class="status-note" id="scheduleStatus"></p>
+    <div id="scheduleGrid" role="table" aria-label="2027 merit badge schedule"></div>
+    <p class="cei-note">AM classes run 8:30 to 11:30, PM classes 12:30 to 3:30, and full-day classes 8:30 to 3:30 with lunch at 11:30. The January 9 class time is not set. September 4 is Labor Day weekend. Schedule last reviewed <time data-reviewed="schedule"></time>.</p>
+  </div>
+</section>
+
+<!-- PATHWAY TRACKER — rendered from PATHWAY (data/pathway.js) by assets/js/battlebook.js -->
+<section class="section lg alt" id="pathway">
+  <div class="section-inner">
+    <div style="margin-bottom: 40px; max-width: 48rem;">
+      <h2>The invention pathway <span class="italic">to Eagle</span></h2>
+      <p class="lede">Five steps, from learning a tool to an Eagle project built on an invention. Check off what a Scout has earned, pick classes for the rest, and the tracker warns you when two meet at the same time.</p>
+      <button class="section-print-btn" onclick="printSection('pathway')">⎙ Print this pathway</button>
+    </div>
+    <div class="pw-wrap">
+      <div id="pathwaySteps"></div>
+      <aside class="pw-side" aria-label="Your progress">
+        <div class="path-progress"><i id="pwBar"></i></div>
+        <div class="path-stats">
+          <div class="path-stat"><b id="pwSteps">0 of 5</b><span>Steps done</span></div>
+          <div class="path-stat"><b id="pwEarned">0</b><span>Badges earned</span></div>
+          <div class="path-stat"><b id="pwPlanned">0</b><span>Classes picked</span></div>
+        </div>
+        <div class="pw-warn" id="pwWarn" role="status"></div>
+        <h3>Your year</h3>
+        <ul class="pw-cal" id="pwCalendar"></ul>
+        <div class="path-actions pw-actions">
+          <button class="path-btn" type="button" onclick="pwUseRoute()">Start from the sample year</button>
+          <button class="path-btn" type="button" onclick="pwReset()">Clear</button>
+        </div>
+        <p class="cei-note">Saved on this device only. This is a planning tool, not an advancement record.</p>
+      </aside>
+    </div>
+    <div class="pw-notes">
+      <div class="route">
+        <h3>A sample year with no clashes</h3>
+        <ol id="routeList"></ol>
+      </div>
+      <div class="route">
+        <h3>Before you pick classes</h3>
+        <ul>
+          <li><strong>Cooking, First Aid, and Communication compete.</strong> Cooking and Communication share June 5. First Aid and Communication share October 2. A Scout can take two of the three here this year, so earn the third in your unit.</li>
+          <li><strong>Emergency Preparedness needs First Aid.</strong> The August class comes before First Aid in October. Scouts can start it, but the badge stays open until First Aid is earned.</li>
+          <li><strong>Personal Fitness takes 12 weeks.</strong> A program started on May 1 ends on July 24, so everyone leaves the class with a partial.</li>
+          <li><strong>Personal Management takes 13 weeks.</strong> Its only class is December 4. Start tracking the budget by September 4 to finish that day.</li>
+          <li><strong>The December make-up day is small.</strong> Each class holds six Scouts at most.</li>
+        </ul>
+        <h3>What the Saturdays don't cover</h3>
+        <p>Eagle takes 21 badges, and 13 of them are required. These four required badges are not on the 2027 schedule, so plan them with your unit:</p>
+        <ul id="elsewhereList"></ul>
+        <p>Inventing, two Make badges, and two business badges count as electives. Add three more to reach the eight you need, or two if you take a third Make badge. Your unit leader and the <a href="https://filestore.scouting.org/filestore/pdf/33088.pdf" target="_blank" rel="noopener">Guide to Advancement ↗</a> have the final word.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BADGE KITS — rendered from KITS (data/kits.js) by assets/js/battlebook.js -->
+<section class="section lg" id="teach">
+  <div class="section-inner">
+    <div class="teach-intro">
+      <div style="margin-bottom: 32px; max-width: 48rem;">
+        <h2>Badge kits: <span class="italic">open one and teach</span></h2>
+        <p class="lede">Each kit has the pamphlet chapters to read, what to bring, a timed session plan, and a slide deck with speaker notes. Make the slides your own: add your story and your examples.</p>
+      </div>
+      <p class="status-note"><b>Check the requirements first.</b> They change, and the newest pamphlets no longer print them. Open "Current requirements" in the kit the week you teach, and adjust the plan if anything is different.</p>
+      <div class="cei-chiprow" id="kitChips" role="group" aria-label="Filter badge kits">
+        <button class="cei-chip on" data-by="all" aria-pressed="true" onclick="filterKits(this)">All badges</button>
+        <button class="cei-chip" data-by="trulaske" aria-pressed="false" onclick="filterKits(this)">Taught by Trulaske</button>
+        <button class="cei-chip" data-by="scouts" aria-pressed="false" onclick="filterKits(this)">Taught by Invention Scouts</button>
+      </div>
+    </div>
+    <div id="kitList"></div>
+    <p class="cei-note">Kits last reviewed <time data-reviewed="kits"></time>. They are teaching aids, not official Scouting America publications.</p>
+  </div>
+</section>
+
+<!-- FOR MENTORS -->
+<section class="section lg alt" id="mentors">
+  <div class="section-inner">
+    <div style="margin-bottom: 40px; max-width: 48rem;">
+      <h2>From volunteer to <span class="italic">teaching a class</span></h2>
+      <p class="lede">For Trulaske students, faculty, and alumni, and for Invention Rangers who want to teach. You need about 90 minutes of training and five to six hours of preparation. If you know the subject already, it takes less.</p>
+      <button class="section-print-btn" onclick="printSection('mentors')">⎙ Print this section</button>
+    </div>
+
+    <div class="mentor-block">
+      <h3>Get ready</h3>
+      <ul>
+        <li><strong>Pick a badge and a Saturday</strong> from the <a href="#schedule">schedule</a>, and tell the <a href="mailto:cei@missouri.edu?subject=I%20want%20to%20teach%20a%20merit%20badge">Trulaske CEI mentor team</a>.</li>
+        <li><strong>Complete Safeguarding Youth training.</strong> It takes about 90 minutes. Do it before any contact with Scouts.</li>
+        <li><strong>Do the prep week</strong> below, about an hour a night.</li>
+        <li><strong>Register as a merit badge counselor</strong> if you will sign off requirements. You must be 18 or older, and the council approves you badge by badge. Send the <a href="https://filestore.scouting.org/filestore/pdf/34405.pdf" target="_blank" rel="noopener">counselor information form (PDF) ↗</a> with an adult application. The fee is $25 if you aren't already registered, and you renew every year.</li>
+      </ul>
+      <p style="margin-top:12px">Trulaske students can earn <a href="https://business.missouri.edu/edge" target="_blank" rel="noopener">Trulaske Edge</a> points, MCEL service hours, or class credit for teaching. Ask the CEI which applies to you.</p>
+    </div>
+
+    <div class="mentor-block">
+      <h3>The prep week</h3>
+      <p>By Friday you have a finished deck and you have taught it once out loud.</p>
+      <div class="nights">
+        <div><b>Monday</b>Read the current requirements and the pamphlet chapters listed in your kit. Mark what you don't know yet.</div>
+        <div><b>Tuesday</b>Walk through the session plan. Decide what each Scout will do, and how you will see that they did it.</div>
+        <div><b>Wednesday</b>Make the slides yours. Replace our examples with your own story, and cut anything you wouldn't say.</div>
+        <div><b>Thursday</b>Gather materials and try every hands-on activity yourself. Time it.</div>
+        <div><b>Friday</b>Teach it to a friend or your co-teacher. Fix what confused them. Send Scouts the "before class" list if it hasn't gone out.</div>
+      </div>
+    </div>
+
+    <div class="mentor-block">
+      <h3>What you can do on class day</h3>
+      <p>Mentors at Scouting Adventure Center events don't have to be registered. Signing off a requirement is different: only a registered counselor, approved for that badge, can do it.</p>
+      <div class="rubric-table role-table" role="table" aria-label="Registered counselor and guest instructor compared" style="margin-top:14px">
+        <div class="rubric-row head" role="row"><span role="columnheader">Task</span><span role="columnheader">Registered, approved counselor</span><span role="columnheader">Guest instructor (not registered)</span></div>
+        <div class="rubric-row" role="row"><span role="cell"><b>Teach part of a class</b></span><span role="cell" data-l="Counselor">Yes</span><span role="cell" data-l="Guest">Yes, with a registered, approved counselor on site and supervising</span></div>
+        <div class="rubric-row" role="row"><span role="cell"><b>Decide a requirement is complete</b></span><span role="cell" data-l="Counselor">Yes, for badges the council approved</span><span role="cell" data-l="Guest">No</span></div>
+        <div class="rubric-row" role="row"><span role="cell"><b>Sign a blue card or record a partial</b></span><span role="cell" data-l="Counselor">Yes</span><span role="cell" data-l="Guest">No</span></div>
+      </div>
+    </div>
+
+    <div class="mentor-block">
+      <h3>Rules for every class</h3>
+      <ul>
+        <li>At least two registered adult leaders are present, both 21 or older. No adult is ever alone with a Scout, and a parent or leader is copied on every message.</li>
+        <li>Each Scout personally does each requirement. Watching, or being in the room, doesn't count. If it says "show," they show you.</li>
+        <li>Teach what the requirements say. Don't add to them or skip any.</li>
+        <li>Finish what you can and record a partial for the rest. Partials don't expire until the Scout turns 18.</li>
+        <li>Worksheets can help, but you can't require them.</li>
+        <li>Only someone currently certified to teach CPR may teach CPR.</li>
+        <li>Keep groups small. About the size of a patrol is best.</li>
+      </ul>
+      <p style="margin-top:12px">Sources: <a href="https://filestore.scouting.org/filestore/pdf/33088.pdf" target="_blank" rel="noopener">Guide to Advancement (PDF) ↗</a> and the <a href="https://filestore.scouting.org/filestore/pdf/512-066_WEB.pdf" target="_blank" rel="noopener">Merit Badge Group Instruction Guide (PDF) ↗</a>.</p>
+    </div>
+
+    <div class="mentor-block">
+      <h3>Who does what</h3>
+      <div class="rubric-table role-table two" role="table" aria-label="Responsibilities">
+        <div class="rubric-row head" role="row"><span role="columnheader">Invention Scouts</span><span role="columnheader">Trulaske CEI</span></div>
+        <div class="rubric-row" role="row"><span role="cell" data-l="Invention Scouts">Sets the schedule and registers Scouts</span><span role="cell" data-l="Trulaske CEI">Recruits, trains, and schedules mentors</span></div>
+        <div class="rubric-row" role="row"><span role="cell" data-l="Invention Scouts">Teaches the Eagle-required badges</span><span role="cell" data-l="Trulaske CEI">Teaches the business and technology badges</span></div>
+        <div class="rubric-row" role="row"><span role="cell" data-l="Invention Scouts">Approves counselors and sign-offs</span><span role="cell" data-l="Trulaske CEI">Registers instructors, including students, as counselors</span></div>
+        <div class="rubric-row" role="row"><span role="cell" data-l="Invention Scouts">Provides the space, equipment, and materials</span><span role="cell" data-l="Trulaske CEI">Runs this guidebook</span></div>
+        <div class="rubric-row" role="row"><span role="cell" data-l="Invention Scouts">Shares advancement data</span><span role="cell" data-l="Trulaske CEI">Tracks results and reports each quarter</span></div>
+      </div>
+    </div>
+
+    <div class="mentor-block" id="ranger-module" style="margin-bottom:0">
+      <h3>Invention Rangers: Entrepreneurship for your unit <span class="arena-flag">Draft</span></h3>
+      <p>A 75-minute module to learn here and take back to your troop or crew. The pilot is planned for March 2027, and the plan below will change with what Rangers tell us.</p>
+      <ul style="margin-top:12px">
+        <li><strong>10 minutes: One idea, one problem.</strong> Each Ranger names a problem from their last campout. An entrepreneur starts there.</li>
+        <li><strong>15 minutes: Ask before you build.</strong> Pairs practice asking about the last time the problem happened, without pitching a fix.</li>
+        <li><strong>15 minutes: Who would pay?</strong> Teams pick a customer, a price, and what one unit costs to make. Use the <a href="#tools">Workbench</a>.</li>
+        <li><strong>15 minutes: One-minute pitch.</strong> Problem, fix, proof, ask. Every team presents.</li>
+        <li><strong>20 minutes: Plan your unit night.</strong> Choose a <a href="#challenges">patrol challenge</a>, pick a date, and list the Scouts to invite to the Entrepreneurship class.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOR SCOUTS — where the Scout-facing half begins -->
+<section class="section lg dark" id="scouts">
+  <div class="section-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="section-label" style="color: var(--gold)"><div class="line"></div><span class="lbl">For Scouts</span></div>
+        <h2 style="color: var(--paper)">Got a problem that <span class="italic">bugs you?</span></h2>
+        <p class="lede">You don't need a lab, a business, or a big idea to start inventing. You need a problem that bugs you and a notebook. The rest of this guidebook shows Scouts aged 12 to 18 how to find a problem worth solving, build a fix, prove it works for other people, and launch it, with the badges, tools, and mentors that help at every step.</p>
         <div class="hero-actions">
           <button class="btn-primary" onclick="scrollToSection('stage-0')">I've never invented anything <span class="arrow">→</span></button>
           <button class="btn-secondary" onclick="openAssessment()">⌖ I'm working on something</button>
@@ -114,29 +344,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Founder quote and counts -->
-    <div class="quote-section">
-      <div class="quote-grid">
-        <div class="quote-card">
-          <div class="openquote" aria-hidden="true">“</div>
-          <p>We know that inventors are rare. But we need programs to find and grow them from an early age. You can think of Invention Scouts as a type of little league for inventors.</p>
-          <div class="quote-attr">
-            <div class="line"></div>
-            <div>
-              <div class="name">Dr. Jeanne Cairns Sinquefield</div>
-              <div class="role">Founder, Invention Scouts · <cite>Technology and Innovation</cite>, 2026</div>
-            </div>
-          </div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat"><div class="num" id="stageCount">5</div><div class="lbl">Stages, curious to launch</div></div>
-          <div class="stat"><div class="num" id="challengeCount">9</div><div class="lbl">Patrol challenges</div></div>
-          <div class="stat"><div class="num" id="resourceCount">25</div><div class="lbl">Resources</div></div>
-          <div class="stat"><div class="num" id="inventorCount">11</div><div class="lbl">Inventors who started young</div></div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -150,14 +357,6 @@
 
 <!-- SPOTLIGHT — rendered from SPOTLIGHT (data/spotlight.js). Hidden when SPOTLIGHT is null. -->
 <section class="spotlight" id="spotlight" aria-labelledby="spotlightHead" hidden></section>
-
-<!-- WHAT'S NEW -->
-<div class="whatsnew" id="whatsnew">
-  <div class="whatsnew-inner">
-    <div class="whatsnew-head"><span class="dot"></span>What's new</div>
-    <ul class="whatsnew-list" id="whatsnewList"></ul>
-  </div>
-</div>
 
 <!-- STAGES — overview grid and stage blocks are rendered from STAGES (data/stages.js) -->
 <section class="section lg" id="stages">
@@ -387,6 +586,7 @@
       <button class="cei-chip" data-bt="core" onclick="filterBadges(this)">Core set</button>
       <button class="cei-chip" data-bt="supporting" onclick="filterBadges(this)">Making badges</button>
       <button class="cei-chip" data-bt="emerging" onclick="filterBadges(this)">New &amp; Stage 4</button>
+      <button class="cei-chip" data-bt="eagle" onclick="filterBadges(this)">Eagle set</button>
       <button class="cei-chip" data-bt="s1" onclick="filterBadges(this)">Find it</button>
       <button class="cei-chip" data-bt="s2" onclick="filterBadges(this)">Build it</button>
       <button class="cei-chip" data-bt="s3" onclick="filterBadges(this)">Prove it</button>
@@ -715,7 +915,7 @@
     <div style="margin-bottom: 40px; max-width: 48rem;">
       <div class="section-label"><div class="line"></div><span class="lbl">On The Calendar</span></div>
       <h2>Where to <span class="italic">show it</span></h2>
-      <p class="lede">The Jamboree, summer camp, Merit Badge University, and the competition ladder. When the council confirms a date, a countdown and an "add to calendar" button appear.</p>
+      <p class="lede">The Jamboree, summer camp, Merit Badge University, and the competition ladder. Saturday badge classes have their own <a href="#schedule">schedule</a>. When the council confirms a date, a countdown and an "add to calendar" button appear.</p>
       <button class="section-print-btn" onclick="printSection('calendar')">⎙ Print this section</button>
     </div>
     <div class="cei-chiprow" id="dlChips">
@@ -1038,7 +1238,7 @@
       <div class="safety-card">
         <h3>Rules every mentor follows</h3>
         <ul>
-          <li>Every mentor completes Scouting America Youth Protection Training and registers with the council before working with Scouts.</li>
+          <li>Every mentor completes Safeguarding Youth training before working with Scouts. Only a registered counselor, approved by the council for that badge, can sign it off.</li>
           <li>Two-deep leadership: at least two registered adults at every activity.</li>
           <li>No adult is ever alone with you, in person, online, by text, or by video.</li>
           <li>A parent or another leader is copied on every email or message to you.</li>
@@ -1057,7 +1257,7 @@
       <div class="safety-card">
         <h3>Your privacy on this page</h3>
         <ul>
-          <li>This page sends nothing anywhere. Your path, notebook, ladder, and calculator numbers are saved only in this browser.</li>
+          <li>This page sends nothing anywhere. Your pathway, notebook, ladder, and calculator numbers are saved only in this browser.</li>
           <li>No tracking or analytics run on this page.</li>
           <li>The email buttons open your own email app with a draft. Nothing is sent until you, or the parent you copy, press send.</li>
           <li>Use your first name only. On a shared computer, download a backup and clear the notebook when you're done.</li>
@@ -1083,7 +1283,7 @@
     <div style="margin-bottom: 40px; max-width: 48rem;">
       <div class="section-label"><div class="line"></div><span class="lbl">For Parents, Leaders &amp; Mentors</span></div>
       <h2>For the <span class="italic">adults</span></h2>
-      <p class="lede">The guidebook is written for Scouts, but it works best with an adult nearby. Here is how it fits the Invention Scouts program and what each of you can do.</p>
+      <p class="lede">The Scout half of the guidebook works best with an adult nearby. Here is how it fits the Invention Scouts program and what each of you can do.</p>
       <button class="section-print-btn" onclick="printSection('adults')">⎙ Print this section</button>
     </div>
 
@@ -1109,6 +1309,7 @@
       <div class="safety-card">
         <h3>Scoutmasters and Invention Rangers</h3>
         <ul>
+          <li>Teach a badge from its <a href="#teach" onclick="scrollToSection('teach'); return false;">kit</a>, and use the <a href="#pathway" onclick="scrollToSection('pathway'); return false;">pathway tracker</a> with each Scout.</li>
           <li>Run a <a href="#challenges" onclick="scrollToSection('challenges'); return false;">patrol challenge</a> at a meeting; each ends with a prompt to start a notebook.</li>
           <li>Review notebooks once a month. Ask what changed between versions and why.</li>
           <li>Sign ladder rungs from the printed sheet (pilot; the council sets final requirements).</li>
@@ -1118,7 +1319,7 @@
       <div class="safety-card">
         <h3>Mentors</h3>
         <ul>
-          <li>Complete Youth Protection Training, register with the council, and take the two-hour CEI mentor module before any contact.</li>
+          <li>Start with <a href="#mentors" onclick="scrollToSection('mentors'); return false;">For mentors</a>: Safeguarding Youth training, the prep week, and registering as a counselor.</li>
           <li>Coach, don't do. Ask questions; let the Scout make the decisions and the notebook entries.</li>
           <li>Meet teams in program spaces with two adults present. Copy a parent on every message.</li>
           <li>Refer upward when a Scout needs it: student mentor to faculty to alumni founder or attorney.</li>
@@ -1155,7 +1356,7 @@
     <div class="share-block" id="share">
       <div class="share-qr"><canvas id="shareQr" width="320" height="320" role="img" aria-label="QR code that opens this guidebook"></canvas></div>
       <div>
-        <h3>Share it with your troop</h3>
+        <h3>Share it with your troop or teaching team</h3>
         <p>Scan, share, or print the one-page flyer for a troop meeting, a crew night, or the trading post wall.</p>
         <div class="share-url" id="shareUrl"></div>
         <div class="share-actions">
@@ -1246,6 +1447,9 @@
 <script src="data/stages.js"></script>
 <script src="data/resources.js"></script>
 <script src="data/badges.js"></script>
+<script src="data/kits.js"></script>
+<script src="data/schedule.js"></script>
+<script src="data/pathway.js"></script>
 <script src="data/ladder.js"></script>
 <script src="data/challenges.js"></script>
 <script src="data/opportunities.js"></script>
@@ -1264,6 +1468,7 @@
 <script src="assets/js/render.js"></script>
 <script src="assets/js/guidebook.js"></script>
 <script src="assets/js/features.js"></script>
+<script src="assets/js/battlebook.js"></script>
 
 </body>
 </html>

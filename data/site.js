@@ -7,7 +7,7 @@
    ============================================================ */
 const SITE = {
   name: "The Young Inventor's Guidebook",
-  tagline: 'From "that\'s annoying" to "I made that"',
+  tagline: 'The battle book for Invention Rangers, counselors, and Trulaske students',
   program: 'Invention Scouts',
   council: 'Great Rivers Council, Scouting America',
   councilShort: 'Great Rivers Council',
@@ -43,12 +43,14 @@ const SITE = {
   nominationUrl: null,     // nominate a Scout, a win, or a resource
 
   /* One sentence used by the share buttons and the printable flyer. */
-  shareText: "You don't need a lab, a business, or a big idea to start inventing. Here's how Scouts go from noticing a problem to building, testing, and launching a fix.",
+  shareText: "Teaching a merit badge with Invention Scouts? Session plans, slides, and pamphlet details for 18 badges, plus the 2027 schedule and the pathway to Eagle.",
 
   /* "Last reviewed" stamps, one per section that carries one.
      ISO dates. Update the date when you re-verify the section. */
   reviewed: {
-    badges: '2026-10-19',
+    badges: '2026-12-22',
+    schedule: '2026-12-22',
+    kits: '2026-12-22',
     calendar: '2026-10-19',
     resources: '2026-10-19',
     beyond: '2026-10-19',
@@ -61,21 +63,26 @@ const SITE = {
      hidden drop out of the menu automatically. `more: true` keeps an item
      out of the top bar (it still appears in the phone menu and the footer). */
   nav: [
-    { id: 'stages', label: 'Stages' },
-    { id: 'path', label: 'My Path' },
+    { id: 'schedule', label: 'Schedule' },
+    { id: 'pathway', label: 'Pathway to Eagle' },
+    { id: 'teach', label: 'Badge kits', more: true },
+    { id: 'mentors', label: 'For mentors' },
+    { id: 'scouts', label: 'For Scouts' },
+    { id: 'stages', label: 'Stages', more: true },
+    { id: 'path', label: 'My Path', more: true },
     { id: 'notebook', label: 'Notebook' },
-    { id: 'ladder', label: 'Ladder' },
-    { id: 'badges', label: 'Badges' },
+    { id: 'ladder', label: 'Ladder', more: true },
+    { id: 'badges', label: 'Badge map', more: true },
     { id: 'howto', label: 'Playbook' },
     { id: 'challenges', label: 'Challenges' },
-    { id: 'calendar', label: 'Calendar' },
-    { id: 'tools', label: 'Workbench' },
+    { id: 'calendar', label: 'Events', more: true },
+    { id: 'tools', label: 'Workbench', more: true },
     { id: 'ai', label: 'AI', more: true },
     { id: 'resources', label: 'Resources', more: true },
     { id: 'glossary', label: 'Glossary', more: true },
     { id: 'beyond', label: 'Beyond', more: true },
     { id: 'inventors', label: 'Inventors', more: true },
-    { id: 'people', label: 'People' },
+    { id: 'people', label: 'People', more: true },
     { id: 'safety', label: 'Safety' }
   ]
 };

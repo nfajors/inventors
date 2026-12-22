@@ -124,7 +124,7 @@ const GLOSSARY = [
     def: 'An adult leader trained in the Invention Scouts equipment and program who runs invention activities in a unit.',
     eg: 'Your Ranger signs off your unit challenges and reviews your notebook.' },
   { term: 'Merit badge counselor', phase: 'Throughout', cat: 'Scouting & This Program',
-    def: 'A registered adult who teaches and signs off a merit badge. For Inventing, share your design with your counselor and get approval before you build the prototype.',
+    def: 'An adult, 18 or older, registered with Scouting America and approved by the council for that badge, who teaches it and signs it off. For Inventing, share your design with your counselor and get approval before you build the prototype.',
     eg: 'A Trulaske faculty member registered as an Entrepreneurship counselor.' },
   { term: 'Nova award', phase: 'Stage 1–2', cat: 'Scouting & This Program',
     def: 'Scouting\'s STEM awards. The Innovation Space posters list several for Scouts BSA, such as Start Your Engines! and Hello, World. Check with the council, which runs the program locally.',

@@ -138,10 +138,10 @@ function renderResourceIndex() {
 function renderBadges() {
   var grid = byId('badgeGrid'), arenas = byId('arenaGrid');
   if (grid) {
-    var tierName = { core: 'Core', supporting: 'Supporting', emerging: 'New & Stage 4' };
+    var tierName = { core: 'Core', supporting: 'Supporting', emerging: 'New & Stage 4', eagle: 'Eagle set' };
     grid.innerHTML = BADGES.map(function (b) {
       return '<a class="badge-card ' + esc(b.tier) + '" id="badge-' + esc(b.id) + '" data-tier="' + esc(b.tier) + '" data-stages="' + b.stages.join(' ') + '" href="' + esc(b.url) + '" target="_blank" rel="noopener">'
-        + '<div class="rc-top"><span class="tag">' + esc(tierName[b.tier]) + '</span>' + (b.eagle ? '<span class="pill-open">Eagle-required</span>' : '')
+        + '<div class="rc-top"><span class="tag">' + esc(tierName[b.tier]) + '</span>' + (b.eagle ? '<span class="pill-open">' + (b.eagle === 'option' ? 'Eagle option' : 'Eagle-required') + '</span>' : '')
         + '<span class="phase-pill">Stage' + (b.stages.length > 1 ? 's ' : ' ') + b.stages.join(', ') + '</span></div>'
         + '<h3>' + esc(b.name) + '<span class="ext" aria-hidden="true"> ↗</span></h3><p>' + esc(b.why) + '</p>'
         + '<div class="rc-meta"><span><b>Where</b> ' + esc(b.where) + '</span></div></a>';
@@ -386,7 +386,7 @@ function mentorHref(extraLines) {
     'My invention in one sentence: [ ]',
     'Stage I am at (Find it / Build it / Prove it / Launch it): [ ]',
     'What I want help with: [ ]',
-    'Where I could meet (the Innovation Space in Columbia, an event, online with my parent present): [ ]'
+    'Where I could meet (the Innovation Space in Columbia, or an event): [ ]'
   ].concat(extraLines || []).concat(['', PARENT_LINE, '', 'Thank you!']));
 }
 function nominationHref(kind) {

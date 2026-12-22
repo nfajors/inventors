@@ -12,6 +12,8 @@ The guidebook is council-agnostic by design: any council adding Invention Scouts
    - `data/opportunities.js` — your events, as `tbd` until dates are confirmed
    - `data/contacts.js` — your council's contacts and your mentor partner
    - `data/stories.js`, `data/wins.js` — your own Scouts' stories, with family consent
+   - `data/schedule.js`, `data/pathway.js` — your own class days and pathway
+   - `data/kits.js` — the badge kits work anywhere; rebuild the slides with `node scripts/build-slides.mjs`
    - `data/stages.js`, `data/ladder.js`, `data/challenges.js`, `data/glossary.js`, `data/beyond.js`, `data/inventors.js`, `data/prompts.js` — keep, trim, or extend; little of it is Missouri-specific
    - `data/changelog.js` — start fresh with one line
 4. **Rewrite the prose that names Missouri.** Search `index.html` for "Great Rivers", "Sinquefield", "Columbia", "Lake", "Trulaske", and "Mizzou": the hero, the People callout, For adults, the footer, and the flyer. Keep the credit to Invention Scouts and its founder, Dr. Jeanne Cairns Sinquefield.

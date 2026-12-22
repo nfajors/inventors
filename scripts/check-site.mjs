@@ -7,8 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(new URL('.', import.meta.url).pathname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
-const files = ['site', 'stages', 'resources', 'badges', 'ladder', 'challenges', 'opportunities', 'glossary', 'contacts', 'beyond', 'inventors', 'stories', 'wins', 'prompts', 'knowledge', 'spotlight', 'changelog'].map(f => `data/${f}.js`);
-const D = new Function(files.map(read).join('\n') + '\nreturn { SITE, STAGES, PATH_STEPS, RESOURCES, BADGES, ARENAS, LADDER, CHALLENGES, OPPORTUNITIES, GLOSSARY, CONTACTS, DOORS, BEYOND, INVENTORS, STORIES, WINS, STUDIO_PROMPTS, CHANGELOG };')();
+const files = ['site', 'stages', 'resources', 'badges', 'kits', 'schedule', 'pathway', 'ladder', 'challenges', 'opportunities', 'glossary', 'contacts', 'beyond', 'inventors', 'stories', 'wins', 'prompts', 'knowledge', 'spotlight', 'changelog'].map(f => `data/${f}.js`);
+const D = new Function(files.map(read).join('\n') + '\nreturn { SITE, STAGES, PATH_STEPS, RESOURCES, BADGES, KITS, SCHEDULE, SLOT_TIMES, PATHWAY, ROUTE, ARENAS, LADDER, CHALLENGES, OPPORTUNITIES, GLOSSARY, CONTACTS, DOORS, BEYOND, INVENTORS, STORIES, WINS, STUDIO_PROMPTS, CHANGELOG };')();
 const html = read('index.html');
 const problems = [];
 const expect = (cond, msg) => { if (!cond) problems.push(msg); };
@@ -38,6 +38,40 @@ for (const r of D.LADDER) {
   for (const q of r.reqs) { expect(!reqIds.has(q.id), `duplicate ladder requirement id "${q.id}"`); reqIds.add(q.id); }
 }
 for (const d of D.DOORS) for (const id of d.contacts) expect(contacts.has(id), `door "${d.id}" references unknown contact "${id}"`);
+// The battle book: every class has a kit, every kit fits its class time and has slides.
+const kits = unique(D.KITS, 'kit');
+const taught = new Set();
+let trulaske = 0;
+for (const k of D.KITS) {
+  expect(badges.has(k.id), `kit "${k.id}" has no badge in data/badges.js`);
+  const total = k.plan.reduce((a, p) => a + p[0], 0), want = k.length === 'half' ? 180 : 420;
+  expect(total === want, `kit "${k.id}" plans ${total} minutes, not ${want}`);
+  if (k.length === 'full') { let t = 0; const lunch = k.plan.find(p => { if (/^Lunch/.test(p[1])) return true; t += p[0]; return false; }); expect(lunch && t === 180 && lunch[0] === 60, `kit "${k.id}" does not break for lunch 11:30 to 12:30`); }
+  expect(fs.existsSync(path.join(root, 'slides', k.id + '.pptx')), `kit "${k.id}" has no slides; run node scripts/build-slides.mjs`);
+}
+for (const d of D.SCHEDULE) {
+  expect(new Date(d.date + 'T12:00:00Z').getUTCDay() === 6, `${d.date} is not a Saturday`);
+  for (const c of d.classes) {
+    taught.add(c.badge);
+    expect(kits.has(c.badge), `class "${c.badge}" on ${d.date} has no kit`);
+    const k = D.KITS.find(x => x.id === c.badge);
+    if (k) {
+      expect(k.by === c.by, `"${c.badge}" on ${d.date} and its kit disagree on who teaches it`);
+      expect(c.slots.every(s => D.SLOT_TIMES[s] && (s === 'tba' || (s === 'full') === (k.length === 'full'))), `"${c.badge}" on ${d.date} and its kit disagree on length`);
+    }
+    if (c.by === 'trulaske') trulaske += c.sections || c.slots.length;
+  }
+}
+for (const k of D.KITS) expect(taught.has(k.id), `kit "${k.id}" is not on the schedule`);
+for (const p of D.PATHWAY) for (const b of p.badges) expect(kits.has(b), `pathway step "${p.id}" references unknown kit "${b}"`);
+const seen = {};
+for (const r of D.ROUTE) {
+  const day = D.SCHEDULE.find(d => d.date === r.date);
+  expect(day && day.classes.some(c => c.badge === r.badge && c.slots.includes(r.slot)), `sample year: no ${r.badge} class on ${r.date} ${r.slot}`);
+  const used = seen[r.date] = seen[r.date] || [];
+  expect(!used.length || (used.length === 1 && used[0] !== r.slot && [used[0], r.slot].every(s => s === 'am' || s === 'pm')), `sample year: two classes clash on ${r.date}`);
+  used.push(r.slot);
+}
 const names = new Set();
 for (const o of D.OPPORTUNITIES) {
   expect(!names.has(o.name), `duplicate calendar entry "${o.name}"`); names.add(o.name);
@@ -52,4 +86,4 @@ for (const n of D.SITE.nav) expect(html.includes(`id="${n.id}"`), `nav item "${n
 for (const c of D.CHANGELOG) expect(/^\d{4}-\d{2}-\d{2}$/.test(c.date), `bad changelog date ${c.date}`);
 
 if (problems.length) { console.error('check-site: ' + problems.length + ' problem(s)\n - ' + problems.join('\n - ')); process.exit(1); }
-console.log(`check-site: ok (${D.RESOURCES.length} resources, ${D.BADGES.length} badges, ${D.CHALLENGES.length} challenges, ${D.OPPORTUNITIES.length} calendar entries, ${D.GLOSSARY.length} glossary terms, url ${url})`);
+console.log(`check-site: ok (${D.RESOURCES.length} resources, ${D.BADGES.length} badges, ${D.KITS.length} kits, ${D.SCHEDULE.length} Saturdays, ${trulaske} Trulaske classes, ${D.CHALLENGES.length} challenges, ${D.OPPORTUNITIES.length} calendar entries, ${D.GLOSSARY.length} glossary terms, url ${url})`);
