@@ -22,7 +22,7 @@ const CONTACTS = [
     how: 'Ask your Scoutmaster who it is. No Ranger yet? Ask them to train as one.',
     bestFor: 'Reviewing your notebook, equipment questions, and nominating you to the program' },
   { id: 'counselor', icon: '✓', name: 'Your merit badge counselor',
-    title: 'Registered adult who signs off a badge',
+    title: 'Registered, council-approved adult who signs off a badge',
     how: 'Your Scoutmaster connects you. Bring a buddy to every meeting.',
     bestFor: 'Inventing and Entrepreneurship requirements; approving your design before you build the prototype' },
   { id: 'council', icon: '⌂', name: 'Great Rivers Council',

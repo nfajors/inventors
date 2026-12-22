@@ -8,7 +8,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root = path.resolve(new URL('.', import.meta.url).pathname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
-const { SITE, OPPORTUNITIES } = new Function(read('data/site.js') + read('data/opportunities.js') + '\nreturn { SITE, OPPORTUNITIES };')();
+const { SITE, OPPORTUNITIES, BADGES, SCHEDULE, SCHEDULE_CONFIRMED, SLOT_TIMES } = new Function(['site', 'opportunities', 'badges', 'schedule'].map(f => read(`data/${f}.js`)).join('\n') + '\nreturn { SITE, OPPORTUNITIES, BADGES, SCHEDULE, SCHEDULE_CONFIRMED, SLOT_TIMES };')();
+// The Saturday classes join the feed only once SCHEDULE_CONFIRMED is true (data/schedule.js).
+if (SCHEDULE_CONFIRMED) for (const d of SCHEDULE) OPPORTUNITIES.push({
+  name: 'Merit badge Saturday' + (d.label ? ' (' + d.label.toLowerCase() + ')' : ''), org: 'Invention Scouts with Trulaske CEI', url: SITE.url + '#schedule',
+  cycle: 'dated', closesOn: d.date, confirmed: true,
+  note: d.classes.map(c => (c.title || BADGES.find(b => b.id === c.badge).name) + ' (' + c.slots.map(s => SLOT_TIMES[s].label).join(' and ') + ')').join('; ') + '.' });
 
 const pad = n => String(n).padStart(2, '0');
 const stamp = d => d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
