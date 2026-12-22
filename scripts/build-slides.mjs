@@ -130,6 +130,8 @@ async function build(kit) {
     const xml = await zip.file(f).async('string');
     zip.file(f, xml.replace(/<a:clrScheme[\s\S]*?<\/a:clrScheme>/, '<a:clrScheme name="Invention Scouts">' + Object.entries(COLORS).map(([k, v]) => `<a:${k}><a:srgbClr val="${v}"/></a:${k}>`).join('') + '</a:clrScheme>'));
   }
+  // Folder entries in the ZIP can stop cloud services from opening the deck.
+  for (const f of Object.keys(zip.files)) if (zip.files[f].dir) delete zip.files[f];
   fs.writeFileSync(file, await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));
   return kit.id;
 }
